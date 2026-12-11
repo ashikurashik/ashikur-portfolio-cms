@@ -1,0 +1,7 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+html { scroll-behavior: smooth; }
+body { background: #050816; color: #e2e8f0; font-family: Inter, system-ui, sans-serif; }
+.glass { background: rgba(255,255,255,0.04); backdrop-filter: blur(12px); border: 1px solid rgba(255,255,255,0.1); }
+.text-gradient { background: linear-gradient(135deg,#3A86FF 0%,#00E5FF 50%,#8338EC 100%); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }

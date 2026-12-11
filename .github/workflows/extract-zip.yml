@@ -3,7 +3,7 @@ on:
   workflow_dispatch:
   push:
     paths:
-      - portfolio-cms-v2.zip
+      - portfolio-cms-v3.zip
 permissions:
   contents: write
 jobs:
@@ -14,7 +14,7 @@ jobs:
       - name: Extract zip and commit files
         run: |
           set -e
-          unzip -o portfolio-cms-v2.zip -d _extracted
+          unzip -o portfolio-cms-v3.zip -d _extracted
           ls -la _extracted
           shopt -s dotglob
           TOP_COUNT=$(ls -1 _extracted | wc -l)
@@ -24,7 +24,7 @@ jobs:
           else
             cp -a _extracted/. .
           fi
-          rm -rf _extracted portfolio-cms-v2.zip
+          rm -rf _extracted portfolio-cms-v3.zip
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git add -A

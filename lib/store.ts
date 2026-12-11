@@ -32,21 +32,34 @@ export interface Db {
 
 const dbPath = path.join(process.cwd(), "data", "db.json");
 
+// Vercel / serverless note: the filesystem is read-only at runtime and
+// data/db.json is not guaranteed to persist between lambda instances.
+// Keep an in-memory copy so setup/login work within a warm instance,
+// and never let a failed disk write crash an API route (500).
+let memoryDb: Db | null = null;
+
 export function getDb(): Db {
+  if (memoryDb) return memoryDb;
   try {
     if (fs.existsSync(dbPath)) {
       const raw = JSON.parse(fs.readFileSync(dbPath, "utf-8"));
-      return { ...structuredClone(seedDb), ...raw } as Db;
+      memoryDb = { ...structuredClone(seedDb), ...raw } as Db;
+      return memoryDb;
     }
   } catch { /* fall through to seed */ }
-  const db = structuredClone(seedDb);
-  saveDb(db);
-  return db;
+  memoryDb = structuredClone(seedDb);
+  try { saveDb(memoryDb); } catch { /* read-only filesystem: keep in-memory only */ }
+  return memoryDb;
 }
 
 export function saveDb(db: Db) {
-  fs.mkdirSync(path.dirname(dbPath), { recursive: true });
-  fs.writeFileSync(dbPath, JSON.stringify(db, null, 2));
+  memoryDb = db;
+  try {
+    fs.mkdirSync(path.dirname(dbPath), { recursive: true });
+    fs.writeFileSync(dbPath, JSON.stringify(db, null, 2));
+  } catch {
+    // On Vercel the disk is read-only: keep the in-memory copy and do not throw.
+  }
 }
 
 export function logActivity(db: Db, action: string, detail: string) {

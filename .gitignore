@@ -3,7 +3,9 @@ node_modules
 out
 .env.local
 .env*.local
-data/db.json
 public/uploads/*
 !public/uploads/.gitkeep
 .DS_Store
+# NOTE: data/db.json is intentionally COMMITTED (admin is null in the
+# committed copy). Vercel's runtime filesystem is read-only, so the app
+# must be able to read the seed DB without writing it first.

@@ -1,0 +1,610 @@
+{
+  "profile": {
+    "name": "Md. Ashikur Rahman",
+    "title": "Assistant IT Officer | IT Support & Network Specialist",
+    "email": "ashik.rpir1@gmail.com",
+    "phone": "+8801586361746",
+    "location": "216 Shamim Complex, Sataish Road, Gazipura, Tongi",
+    "photo": "https://i.ibb.co/JRCLnJmF/Pi7-passport.jpg",
+    "resumeUrl": "https://drive.google.com/file/d/1xec_NuJ4TGgVxlCMdtFhKl6wyi_qph3S/view?usp=sharing",
+    "bio": "I am Md. Ashikur Rahman, Assistant IT Officer at Uttara University. I provide IT Support, Technical Support and User Support, and I handle Networking Troubleshooting and Device Configuration — including Windows Server, Active Directory, MikroTik, VPN, Routing & Switching, LAN/WAN, Cyber Security, Firewall, Office365, Virtualization and Remote Support — to keep the university's IT services running smoothly every day.",
+    "objective": "To provide fast, reliable IT support at Uttara University and keep its network, devices and users running smoothly.",
+    "available": true
+  },
+  "hero": {
+    "badge": "Assistant IT Officer — Uttara University",
+    "typedLines": [
+      "Assistant IT Officer",
+      "IT Support Specialist",
+      "Technical Support Specialist",
+      "Networking Troubleshooting Expert"
+    ],
+    "tagline": "IT Support, User Support & Networking — Solved Fast, Right at Your Desk."
+  },
+  "about": {
+    "heading": "About Me",
+    "text": "I am Md. Ashikur Rahman, Assistant IT Officer at Uttara University. I work every day on IT Support, Technical Support and User Support, plus Networking Troubleshooting and Device Configuration — Windows Server, Active Directory, MikroTik, VPN, Routing & Switching, LAN/WAN, Cyber Security, Firewall, Office365, Virtualization and Remote Support.",
+    "focusAreas": [
+      "Networking",
+      "Windows Server",
+      "Linux",
+      "Cisco",
+      "MikroTik",
+      "DHCP",
+      "DNS",
+      "VPN",
+      "Firewall",
+      "LAN/WAN",
+      "Cyber Security",
+      "Routing",
+      "Switching",
+      "Virtualization",
+      "Active Directory",
+      "Office365",
+      "VoIP",
+      "Mail Server",
+      "Technical Support"
+    ],
+    "stats": [
+      {
+        "id": "s1",
+        "label": "Projects Completed",
+        "value": 10,
+        "suffix": "+"
+      },
+      {
+        "id": "s2",
+        "label": "Client Satisfaction",
+        "value": 98,
+        "suffix": "%"
+      },
+      {
+        "id": "s3",
+        "label": "Training Hours",
+        "value": 480,
+        "suffix": "+"
+      },
+      {
+        "id": "s4",
+        "label": "Years Experience",
+        "value": 2,
+        "suffix": "+"
+      }
+    ]
+  },
+  "services": [
+    {
+      "id": "svc1",
+      "title": "Networking Troubleshooting",
+      "icon": "network",
+      "description": "Fast diagnosis and fixing of LAN/WAN, Wi-Fi, internet, DNS/DHCP, IP and connectivity problems for users and offices.",
+      "sortOrder": 1,
+      "visible": true
+    },
+    {
+      "id": "svc2",
+      "title": "Server Administration",
+      "icon": "server",
+      "description": "Comprehensive Windows Server management, Active Directory Domain Services, Domain Controllers, DNS, DHCP, and GPO policies.",
+      "sortOrder": 2,
+      "visible": true
+    },
+    {
+      "id": "svc3",
+      "title": "Firewall & Security",
+      "icon": "shield",
+      "description": "Advanced MikroTik firewall configurations, traffic bandwidth shaping, intrusion defense, and cyber security protocols.",
+      "sortOrder": 3,
+      "visible": true
+    },
+    {
+      "id": "svc4",
+      "title": "VPN Deployment",
+      "icon": "lock",
+      "description": "Configuring secure Site-to-Site and Client-to-Site encrypted VPN tunnels for seamless and safe remote workforce operations.",
+      "sortOrder": 4,
+      "visible": true
+    },
+    {
+      "id": "svc5",
+      "title": "IT Support & User Support",
+      "icon": "headset",
+      "description": "End-to-end on-site and remote technical support and user support — helping teachers, officers and students solve PC, software, email and account problems quickly.",
+      "sortOrder": 5,
+      "visible": true
+    },
+    {
+      "id": "svc6",
+      "title": "Device Configuration",
+      "icon": "cloud",
+      "description": "Complete setup and configuration of PCs, laptops, printers, IP cameras, routers, switches and Wi-Fi access points — including Windows installation, drivers and network settings.",
+      "sortOrder": 6,
+      "visible": true
+    }
+  ],
+  "skills": [
+    {
+      "id": "sk1",
+      "name": "Networking",
+      "category": "Network",
+      "percentage": 95,
+      "sortOrder": 1,
+      "visible": true
+    },
+    {
+      "id": "sk2",
+      "name": "Windows Server",
+      "category": "Server",
+      "percentage": 92,
+      "sortOrder": 2,
+      "visible": true
+    },
+    {
+      "id": "sk3",
+      "name": "MikroTik",
+      "category": "Network",
+      "percentage": 93,
+      "sortOrder": 3,
+      "visible": true
+    },
+    {
+      "id": "sk4",
+      "name": "Active Directory",
+      "category": "Server",
+      "percentage": 90,
+      "sortOrder": 4,
+      "visible": true
+    },
+    {
+      "id": "sk5",
+      "name": "Cyber Security",
+      "category": "Security",
+      "percentage": 88,
+      "sortOrder": 5,
+      "visible": true
+    },
+    {
+      "id": "sk6",
+      "name": "Firewall",
+      "category": "Security",
+      "percentage": 90,
+      "sortOrder": 6,
+      "visible": true
+    },
+    {
+      "id": "sk7",
+      "name": "VPN",
+      "category": "Network",
+      "percentage": 91,
+      "sortOrder": 7,
+      "visible": true
+    },
+    {
+      "id": "sk8",
+      "name": "Linux",
+      "category": "Server",
+      "percentage": 82,
+      "sortOrder": 8,
+      "visible": true
+    },
+    {
+      "id": "sk9",
+      "name": "Cisco",
+      "category": "Network",
+      "percentage": 85,
+      "sortOrder": 9,
+      "visible": true
+    },
+    {
+      "id": "sk10",
+      "name": "DHCP",
+      "category": "Network",
+      "percentage": 92,
+      "sortOrder": 10,
+      "visible": true
+    },
+    {
+      "id": "sk11",
+      "name": "DNS",
+      "category": "Network",
+      "percentage": 92,
+      "sortOrder": 11,
+      "visible": true
+    },
+    {
+      "id": "sk12",
+      "name": "LAN/WAN",
+      "category": "Network",
+      "percentage": 94,
+      "sortOrder": 12,
+      "visible": true
+    },
+    {
+      "id": "sk13",
+      "name": "Routing",
+      "category": "Network",
+      "percentage": 90,
+      "sortOrder": 13,
+      "visible": true
+    },
+    {
+      "id": "sk14",
+      "name": "Switching",
+      "category": "Network",
+      "percentage": 90,
+      "sortOrder": 14,
+      "visible": true
+    },
+    {
+      "id": "sk15",
+      "name": "Virtualization",
+      "category": "Server",
+      "percentage": 84,
+      "sortOrder": 15,
+      "visible": true
+    },
+    {
+      "id": "sk16",
+      "name": "Office365",
+      "category": "Cloud",
+      "percentage": 86,
+      "sortOrder": 16,
+      "visible": true
+    },
+    {
+      "id": "sk17",
+      "name": "VoIP",
+      "category": "Network",
+      "percentage": 85,
+      "sortOrder": 17,
+      "visible": true
+    },
+    {
+      "id": "sk18",
+      "name": "Mail Server",
+      "category": "Server",
+      "percentage": 88,
+      "sortOrder": 18,
+      "visible": true
+    },
+    {
+      "id": "sk19",
+      "name": "Technical Support",
+      "category": "Support",
+      "percentage": 95,
+      "sortOrder": 19,
+      "visible": true
+    }
+  ],
+  "experiences": [
+    {
+      "id": "exp1",
+      "company": "Uttara University",
+      "jobTitle": "Assistant IT Officer",
+      "startDate": "",
+      "endDate": "",
+      "isCurrent": true,
+      "description": "Providing IT Support, Technical Support and User Support at Uttara University — networking troubleshooting, device configuration, PC/printer setup, user accounts, email and internet problem-solving for faculty, officers and students.",
+      "sortOrder": 1,
+      "visible": true
+    },
+    {
+      "id": "exp2",
+      "company": "System Maintenance & IT Support",
+      "jobTitle": "ICT Lab Assistant",
+      "startDate": "",
+      "endDate": "",
+      "isCurrent": false,
+      "description": "Hands-on experience in Windows installation, PC maintenance, network cabling, IP camera setup, internet troubleshooting, and remote support.",
+      "sortOrder": 2,
+      "visible": true
+    }
+  ],
+  "education": [
+    {
+      "id": "edu1",
+      "institution": "IsDB-BISEW IT Scholarship Programme",
+      "degree": "Professional Training",
+      "subject": "Network & System Administration",
+      "passingYear": "",
+      "description": "Rigorous professional IT training focusing on Cisco networking, Microsoft Windows Server administration, and enterprise security.",
+      "sortOrder": 1,
+      "visible": true
+    },
+    {
+      "id": "edu2",
+      "institution": "Rangpur Polytechnic Institute",
+      "degree": "Diploma in Engineering",
+      "subject": "Computer Science & Engineering",
+      "passingYear": "",
+      "description": "4-year comprehensive diploma program covering computer science, network engineering, data structures, and system architecture.",
+      "sortOrder": 2,
+      "visible": true
+    }
+  ],
+  "projects": [
+    {
+      "id": "prj1",
+      "title": "Enterprise Mail Server Deployment",
+      "description": "Complete setup and configuration of a secure enterprise mail server including SMTP, IMAP/POP3, Webmail access, and essential DNS security records (MX, SPF, DKIM, DMARC).",
+      "category": "Server",
+      "technologies": [
+        "Mail Server",
+        "DNS",
+        "Windows Server",
+        "Networking"
+      ],
+      "image": "https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?q=80&w=800&auto=format&fit=crop",
+      "liveUrl": "https://ashikurashik.github.io/Email-Server/",
+      "githubUrl": "https://github.com/ashikurashik/Email-Server",
+      "featured": true,
+      "published": true,
+      "sortOrder": 1
+    },
+    {
+      "id": "prj2",
+      "title": "End-to-End Enterprise Network Architecture",
+      "description": "Design and implementation of a scalable end-to-end network infrastructure featuring VLAN segmentation, Inter-VLAN routing, MikroTik security policies, and Active Directory integration.",
+      "category": "Networking",
+      "technologies": [
+        "Networking",
+        "MikroTik",
+        "Routing & Switching",
+        "Security"
+      ],
+      "image": "https://images.unsplash.com/photo-1544197150-b99a580bb7a8?q=80&w=800&auto=format&fit=crop",
+      "liveUrl": "https://ashikurashik.github.io/End-to-End/",
+      "githubUrl": "https://github.com/ashikurashik/End-to-End",
+      "featured": true,
+      "published": true,
+      "sortOrder": 2
+    },
+    {
+      "id": "prj3",
+      "title": "VoIP & IP Telephony System",
+      "description": "Deployment of an enterprise Voice over IP (VoIP) telephony solution using Asterisk/FreePBX, SIP trunking, internal extension routing, and automated call queues.",
+      "category": "Networking",
+      "technologies": [
+        "VoIP",
+        "SIP",
+        "Asterisk",
+        "IP Telephony"
+      ],
+      "image": "https://images.unsplash.com/photo-1534536281715-e28d76689b4d?q=80&w=800&auto=format&fit=crop",
+      "liveUrl": "https://ashikurashik.github.io/VoIP/",
+      "githubUrl": "https://github.com/ashikurashik/VoIP",
+      "featured": true,
+      "published": true,
+      "sortOrder": 3
+    },
+    {
+      "id": "prj4",
+      "title": "MikroTik Hotspot & Firewall Solution",
+      "description": "Bandwidth control, custom captive portal user management, and advanced stateful firewall security rule deployment.",
+      "category": "Security",
+      "technologies": [
+        "MikroTik",
+        "Firewall",
+        "Hotspot",
+        "VPN"
+      ],
+      "image": "https://images.unsplash.com/photo-1558494949-ef010cbdcc31?q=80&w=800&auto=format&fit=crop",
+      "liveUrl": "",
+      "githubUrl": "",
+      "featured": false,
+      "published": true,
+      "sortOrder": 4
+    },
+    {
+      "id": "prj5",
+      "title": "Windows Server & Active Directory Lab",
+      "description": "Enterprise domain controller setup with Active Directory Domain Services, Group Policy Objects, and centralized DNS/DHCP services.",
+      "category": "Server",
+      "technologies": [
+        "Windows Server",
+        "Active Directory",
+        "DNS",
+        "DHCP"
+      ],
+      "image": "https://images.unsplash.com/photo-1558494949-ef010cbdcc31?q=80&w=800&auto=format&fit=crop",
+      "liveUrl": "",
+      "githubUrl": "",
+      "featured": false,
+      "published": true,
+      "sortOrder": 5
+    },
+    {
+      "id": "prj6",
+      "title": "VPN Solution for Remote Workforce",
+      "description": "Encrypted IPsec / OpenVPN server architecture enabling remote employees to securely connect to corporate intranet resources.",
+      "category": "Security",
+      "technologies": [
+        "VPN",
+        "Security",
+        "Network Administration"
+      ],
+      "image": "https://images.unsplash.com/photo-1563986768609-322da13575f3?q=80&w=800&auto=format&fit=crop",
+      "liveUrl": "",
+      "githubUrl": "",
+      "featured": false,
+      "published": true,
+      "sortOrder": 6
+    }
+  ],
+  "certifications": [],
+  "testimonials": [
+    {
+      "id": "t1",
+      "name": "Engr. Rafiqul Islam",
+      "designation": "Senior IT Manager",
+      "photo": "",
+      "review": "Md. Ashikur Rahman's network troubleshooting skills and MikroTik firewall configurations are top-notch. Highly reliable engineering expert.",
+      "rating": 5,
+      "sortOrder": 1,
+      "visible": true
+    },
+    {
+      "id": "t2",
+      "name": "Tanveer Ahmed",
+      "designation": "System Admin",
+      "photo": "",
+      "review": "His thorough attention to detail during Windows Server and Active Directory deployment helped streamline our operational security immensely.",
+      "rating": 5,
+      "sortOrder": 2,
+      "visible": true
+    }
+  ],
+  "whyHire": [
+    {
+      "id": "w1",
+      "title": "Professionalism",
+      "icon": "briefcase",
+      "description": "Unwavering commitment to industry standards, punctuality, and professional integrity.",
+      "sortOrder": 1
+    },
+    {
+      "id": "w2",
+      "title": "Reliability",
+      "icon": "check",
+      "description": "Ensuring 99.9% uptime and bulletproof system reliability during critical operations.",
+      "sortOrder": 2
+    },
+    {
+      "id": "w3",
+      "title": "Fast Troubleshooting",
+      "icon": "bolt",
+      "description": "Rapid diagnosis and swift resolution of complex network, server, and system faults.",
+      "sortOrder": 3
+    },
+    {
+      "id": "w4",
+      "title": "Secure Infrastructure",
+      "icon": "shield",
+      "description": "Implementing robust cyber security protocols and firewalls to safeguard data assets.",
+      "sortOrder": 4
+    },
+    {
+      "id": "w5",
+      "title": "Continuous Learning",
+      "icon": "graduation",
+      "description": "Staying ahead of the curve with modern enterprise technologies and security certifications.",
+      "sortOrder": 5
+    }
+  ],
+  "messages": [],
+  "socialLinks": [
+    {
+      "id": "soc1",
+      "platform": "GitHub",
+      "url": "https://github.com/ashikurashik",
+      "icon": "github",
+      "sortOrder": 1,
+      "visible": true
+    },
+    {
+      "id": "soc2",
+      "platform": "LinkedIn",
+      "url": "https://www.linkedin.com/in/ashikurashik1/",
+      "icon": "linkedin",
+      "sortOrder": 2,
+      "visible": true
+    },
+    {
+      "id": "soc3",
+      "platform": "Facebook",
+      "url": "https://www.facebook.com/md.ashikur.rahman.509234",
+      "icon": "facebook",
+      "sortOrder": 3,
+      "visible": true
+    },
+    {
+      "id": "soc4",
+      "platform": "Telegram",
+      "url": "https://t.me/MASHR20",
+      "icon": "telegram",
+      "sortOrder": 4,
+      "visible": true
+    },
+    {
+      "id": "soc5",
+      "platform": "WhatsApp",
+      "url": "https://wa.me/8801586361746",
+      "icon": "whatsapp",
+      "sortOrder": 5,
+      "visible": true
+    }
+  ],
+  "navItems": [
+    {
+      "id": "n1",
+      "label": "Home",
+      "href": "#home",
+      "sortOrder": 1,
+      "visible": true
+    },
+    {
+      "id": "n2",
+      "label": "About",
+      "href": "#about",
+      "sortOrder": 2,
+      "visible": true
+    },
+    {
+      "id": "n3",
+      "label": "Services",
+      "href": "#services",
+      "sortOrder": 3,
+      "visible": true
+    },
+    {
+      "id": "n4",
+      "label": "Skills",
+      "href": "#skills",
+      "sortOrder": 4,
+      "visible": true
+    },
+    {
+      "id": "n5",
+      "label": "Experience",
+      "href": "#experience",
+      "sortOrder": 5,
+      "visible": true
+    },
+    {
+      "id": "n6",
+      "label": "Projects",
+      "href": "#projects",
+      "sortOrder": 6,
+      "visible": true
+    },
+    {
+      "id": "n7",
+      "label": "Testimonials",
+      "href": "#testimonials",
+      "sortOrder": 7,
+      "visible": true
+    },
+    {
+      "id": "n8",
+      "label": "Contact",
+      "href": "#contact",
+      "sortOrder": 8,
+      "visible": true
+    }
+  ],
+  "settings": {
+    "siteName": "Md. Ashikur Rahman",
+    "seoTitle": "Md. Ashikur Rahman | Assistant IT Officer, Uttara University",
+    "seoDescription": "Md. Ashikur Rahman - Assistant IT Officer at Uttara University, specializing in IT Support, Technical Support, User Support, Networking Troubleshooting and Device Configuration.",
+    "ogImage": "https://i.ibb.co/JRCLnJmF/Pi7-passport.jpg",
+    "primaryColor": "#3A86FF",
+    "secondaryColor": "#8338EC",
+    "accentColor": "#00E5FF",
+    "footerText": "© 2026 Md. Ashikur Rahman. All rights reserved.",
+    "mapEmbed": "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d233667.8223908687!2d90.25487225439408!3d23.780887456211754!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3755b8b087026b81%3A0x8fa563bbdd5904c2!2sDhaka!5e0!3m2!1sen!2sbd!4v1700000000000!5m2!1sen!2sbd"
+  },
+  "media": [],
+  "logs": [],
+  "admin": null,
+  "sessions": []
+}

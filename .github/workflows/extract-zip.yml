@@ -20,9 +20,9 @@ jobs:
           TOP_COUNT=$(ls -1 _extracted | wc -l)
           TOP_ITEM=$(ls -1 _extracted | head -n 1)
           if [ "$TOP_COUNT" = "1" ] && [ -d "_extracted/$TOP_ITEM" ]; then
-            mv "_extracted/$TOP_ITEM"/. .
+            cp -a "_extracted/$TOP_ITEM"/. .
           else
-            mv _extracted/. .
+            cp -a _extracted/. .
           fi
           rm -rf _extracted portfolio-cms-v2.zip
           git config user.name "github-actions[bot]"

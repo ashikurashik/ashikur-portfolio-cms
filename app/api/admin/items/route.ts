@@ -2,12 +2,12 @@ import { NextResponse } from "next/server";
 import { getDb, saveDb, logActivity, COLLECTIONS, type CollectionName } from "@/lib/store";
 import { isAuthenticated } from "@/lib/auth";
 
-function guard() { return isAuthenticated() ? null : NextResponse.json({ error: "Unauthorized" }, { status: 401 }); }
+async function guard() { return (await isAuthenticated()) ? null : NextResponse.json({ error: "Unauthorized" }, { status: 401 }); }
 
 /** Generic CRUD for list collections. Body: { action, collection, item?, id?, ids? }
  *  actions: create | update | delete | duplicate | reorder */
 export async function POST(req: Request) {
-  const g = guard(); if (g) return g;
+  const g = await guard(); if (g) return g;
   const body = await req.json().catch(() => ({}));
   const { action, collection, item, id, ids } = body as { action: string; collection: CollectionName; item?: Record<string, unknown>; id?: string; ids?: string[] };
   if (!COLLECTIONS.includes(collection)) return NextResponse.json({ error: "Unknown collection" }, { status: 400 });

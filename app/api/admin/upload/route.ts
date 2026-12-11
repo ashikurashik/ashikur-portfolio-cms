@@ -7,7 +7,7 @@ const ALLOWED = ["image/jpeg", "image/png", "image/webp", "image/gif", "applicat
 const MAX = 5 * 1024 * 1024;
 
 export async function POST(req: Request) {
-  if (!isAuthenticated()) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+  if (!(await isAuthenticated())) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
   const form = await req.formData().catch(() => null);
   const file = form?.get("file") as File | null;
   if (!file) return NextResponse.json({ error: "No file" }, { status: 400 });

@@ -5,7 +5,7 @@ import { isAuthenticated } from "@/lib/auth";
 /** Save singleton sections: { section: "profile"|"hero"|"about"|"settings", data }.
  *  Also handles messages: { section: "message", id, read?, delete? } */
 export async function POST(req: Request) {
-  if (!isAuthenticated()) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+  if (!(await isAuthenticated())) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
   const body = await req.json().catch(() => ({}));
   const db = getDb();
   if (body.section === "message") {

@@ -30,13 +30,31 @@ npm start
 
 If an admin already exists, `/admin/setup` refuses to create a second one.
 
-## Connect Supabase (optional, later)
+## Supabase admin auth (v4 — required on Vercel)
 
-1. Create a project at supabase.com, copy its URL + anon key.
-2. In Supabase SQL Editor run `supabase/schema.sql`.
-3. Create a Storage bucket named `media` (public) — the SQL file contains the storage policies, commented at the bottom.
-4. Copy `.env.example` to `.env.local` and fill in `NEXT_PUBLIC_SUPABASE_URL` / `NEXT_PUBLIC_SUPABASE_ANON_KEY`.
-5. Restart the app. Admin Settings shows "Supabase connected". Full Supabase Auth migration is documented in the schema file; the local bcrypt admin remains the working auth until then.
+Local dev works with the JSON store, but on Vercel the local file/in-memory
+store does not persist admin accounts or sessions across serverless
+instances, so `/admin/setup` creates an account that `/admin/login` then
+cannot see. Supabase fixes this: when the env vars below are set, admin
+accounts and sessions live in Postgres (`public.admin_accounts` /
+`public.admin_sessions`) and work on every instance. When they are NOT set,
+the app keeps the local behaviour exactly as in v3.
+
+1. Create a free project at supabase.com. In the SQL Editor run
+   `supabase/admin-auth.sql` (creates the two admin tables; RLS is on with
+   no public policies, so `password_hash` is never readable from the browser).
+   Optionally also run `supabase/schema.sql` for the content tables.
+2. Set these env vars (in Vercel: Project → Settings → Environment Variables;
+   locally in `.env.local` — never commit them):
+   - `NEXT_PUBLIC_SUPABASE_URL` (or `SUPABASE_URL`) — the project URL
+   - `SUPABASE_SERVICE_ROLE_KEY` — the service_role key. Server-side only,
+     never exposed to the client, never hardcoded, never committed.
+3. Redeploy (or restart locally). Then visit `/admin/setup` once to create
+   the admin account — it is stored in Supabase, and `/admin/login` works
+   from any instance. If an admin already exists, setup refuses a second one.
+
+Note: an admin created in local mode does NOT carry over to Supabase mode —
+create it again via `/admin/setup` after connecting.
 
 ## Deploy to Vercel (free tier, needs your login)
 

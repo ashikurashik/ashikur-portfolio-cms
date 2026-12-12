@@ -34,6 +34,8 @@ export async function POST(req: Request) {
   }
 
   // (b) Local fallback/cache, exactly as before.
+  // v9 note: local saveDb ONLY — never saveCurrentDb here, or a stale
+  // local copy could overwrite Supabase site_content.
   const db = getDb();
   db.messages.unshift({ id: savedId, name, email, phone, subject, message, read: false, createdAt });
   logActivity(db, "contact", `New contact message from ${name}`);

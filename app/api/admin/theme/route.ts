@@ -27,6 +27,8 @@ export async function POST(req: Request) {
     }
   }
 
+  // v9 note: local saveDb ONLY — theme lives in site_theme, never
+  // write site_content from here (could clobber newer content).
   const db = getDb();
   db.theme = theme;
   logActivity(db, "theme", `Theme saved: ${theme.preset} (${theme.template}/${theme.mode})`);

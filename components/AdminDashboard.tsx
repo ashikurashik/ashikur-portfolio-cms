@@ -10,6 +10,25 @@ const TABS = ["Overview", "Profile", "Hero", "About", "Services", "Skills", "Exp
 const COLLECTION_TABS: Record<string, string> = { Services: "services", Skills: "skills", Experience: "experiences", Education: "education", Projects: "projects", Certifications: "certifications", Testimonials: "testimonials", Social: "socialLinks", Navigation: "navItems", Media: "media" };
 const SINGLETON_TABS: Record<string, string> = { Profile: "profile", Hero: "hero", About: "about", Settings: "settings" };
 
+// v9: defaults for "+ Add new". ItemFields renders one input per key
+// of the editing object, so starting from {} showed an EMPTY form
+// with only Save/Cancel — nothing could be typed or added. Start
+// from a full set of fields per collection instead (server assigns
+// id + sortOrder and defaults visible/published on create).
+const DEFAULT_NEW_ITEM: Record<string, AnyObj> = {
+  services: { title: "", icon: "", description: "", visible: true },
+  skills: { name: "", category: "", percentage: 50, visible: true },
+  experiences: { company: "", jobTitle: "", startDate: "", endDate: "", isCurrent: false, description: "", visible: true },
+  education: { institution: "", degree: "", subject: "", passingYear: "", description: "", visible: true },
+  projects: { title: "", description: "", category: "", technologies: [], image: "", liveUrl: "", githubUrl: "", featured: false, published: true },
+  certifications: { name: "", organization: "", issueDate: "", credentialId: "", image: "", verifyUrl: "", visible: true },
+  testimonials: { name: "", designation: "", photo: "", review: "", rating: 5, visible: true },
+  socialLinks: { platform: "", url: "", icon: "", visible: true },
+  navItems: { label: "", href: "", visible: true },
+  media: { name: "", url: "", type: "", size: 0 },
+  whyHire: { title: "", icon: "", description: "" },
+};
+
 function fieldInput(key: string, value: unknown, onChange: (v: unknown) => void) {
   if (typeof value === "boolean") return <input type="checkbox" checked={value} onChange={(e) => onChange(e.target.checked)} className="w-5 h-5" />;
   if (typeof value === "number") return <input type="number" value={value} onChange={(e) => onChange(Number(e.target.value))} className="w-full px-3 py-2 rounded-lg bg-white/5 border border-white/15 text-white" />;
@@ -101,7 +120,7 @@ export default function AdminDashboard() {
 
         {collection && (
           <div>
-            <button onClick={() => setEditing({})} className="mb-4 px-4 py-2 rounded-xl bg-gradient-to-r from-primary to-accent text-white font-bold text-sm">+ Add new</button>
+            <button onClick={() => setEditing(structuredClone(DEFAULT_NEW_ITEM[collection] || {}))} className="mb-4 px-4 py-2 rounded-xl bg-gradient-to-r from-primary to-accent text-white font-bold text-sm">+ Add new</button>
             {editing !== null && (
               <div className="glass rounded-2xl p-5 mb-6 space-y-3">
                 <h3 className="font-bold text-white">{editing.id ? "Edit item" : "New item"}</h3>

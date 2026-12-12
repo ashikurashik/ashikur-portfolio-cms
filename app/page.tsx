@@ -1,4 +1,4 @@
-import { getDb } from "@/lib/store";
+import { getCurrentDb } from "@/lib/contentServer";
 import Typing from "@/components/Typing";
 import ContactForm from "@/components/ContactForm";
 import ProjectFilter from "@/components/ProjectFilter";
@@ -7,8 +7,9 @@ import ProjectFilter from "@/components/ProjectFilter";
 export const dynamic = "force-dynamic";
 export const revalidate = 0;
 
-export default function Home() {
-  const db = getDb();
+export default async function Home() {
+  // v9: read Supabase-persisted content so admin additions show here.
+  const db = await getCurrentDb();
   const p = db.profile;
   const visible = <T extends { visible?: boolean }>(arr: T[]) => arr.filter((x) => x.visible !== false);
   const services = visible(db.services).sort((a, b) => a.sortOrder - b.sortOrder);

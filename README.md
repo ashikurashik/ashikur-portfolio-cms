@@ -128,6 +128,56 @@ Without that table/grant, saving from Admin → Theme returns a clear
 error (nothing is silently lost). Without Supabase at all, the theme
 falls back to the local store (`db.theme` in `data/db.json`).
 
+## Admin content persistence (v9 — required on Vercel)
+
+Before v9, admin edits (adding a Certification, editing Services,
+Profile, Settings, ...) were saved to the local file/in-memory store,
+which is read-only and per-instance on Vercel — so additions
+disappeared. Also, "+ Add new" opened an empty form with no fields.
+
+v9 fixes both:
+
+- All admin-editable content (profile, hero, about, services, skills,
+  experiences, education, projects, certifications, testimonials,
+  whyHire, socialLinks, navItems, settings, media metadata) is stored
+  as one JSON row in `public.site_content` via the service_role
+  client (`lib/contentServer.ts`). Homepage, `/api/content`, admin
+  items/save/upload/export all read/write through it. Theme stays in
+  `site_theme`, messages in `contact_messages`, auth in
+  `admin_accounts`/`admin_sessions`.
+- First save is safe: reading starts from seed + local `db.json`
+  content, so the first admin edit writes the full current content
+  plus the change — nothing existing is lost.
+- "+ Add new" now starts from per-collection default fields, and the
+  server defaults `sortOrder` (max+1), `visible: true` and, for
+  projects, `published: true`, so new items show on the public site.
+- Media uploads go to the public Supabase Storage bucket `media`
+  when Supabase is configured (local `public/uploads/` otherwise);
+  the returned URL is stored in the media metadata.
+- Concurrent edits are last-write-wins (single admin — fine).
+
+One-time SQL (SQL Editor) — or run the whole file
+`supabase/content.sql`:
+
+```sql
+create table if not exists public.site_content (
+  id int primary key check (id = 1),
+  content jsonb not null,
+  updated_at timestamptz not null default now()
+);
+alter table public.site_content enable row level security;
+GRANT ALL ON TABLE public.site_content TO service_role;
+insert into storage.buckets (id, name, public)
+values ('media', 'media', true)
+on conflict (id) do update set public = true;
+NOTIFY pgrst, 'reload schema';
+```
+
+Without that table/grant, admin content saves return a clear 500
+error (nothing is silently lost or falsely reported saved). Without
+Supabase at all, content falls back to the local store
+(`data/db.json`), which is fine for local development only.
+
 ## Deploy to Vercel (free tier, needs your login)
 
 1. Push this folder to GitHub (do not commit `.env.local` or `data/db.json`).

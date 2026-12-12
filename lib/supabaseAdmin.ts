@@ -288,3 +288,76 @@ export async function saveSiteTheme(theme: ThemeSettings): Promise<void> {
     );
   }
 }
+
+// ---------- site content (v9) ----------
+// Table: public.site_content (see supabase/content.sql)
+//   id int primary key check (id = 1), content jsonb, updated_at timestamptz
+// Requires: GRANT ALL ON TABLE public.site_content TO service_role;
+// Holds all admin-editable content as one JSON document so edits
+// survive Vercel serverless instances (local file store did not).
+
+export async function getSiteContent(): Promise<Record<string, unknown> | null> {
+  if (!isSupabaseAdminConfigured()) return null;
+  try {
+    const client = requireClient();
+    const { data, error } = await client
+      .from("site_content")
+      .select("content")
+      .eq("id", 1)
+      .maybeSingle();
+    if (error) return null; // table missing / no grant yet: fall back to seed/local
+    if (!data?.content || typeof data.content !== "object" || Array.isArray(data.content)) {
+      return null;
+    }
+    return data.content as Record<string, unknown>;
+  } catch {
+    return null;
+  }
+}
+
+export async function saveSiteContent(
+  content: Record<string, unknown>,
+): Promise<void> {
+  const client = requireClient();
+  const { error } = await client.from("site_content").upsert(
+    { id: 1, content, updated_at: new Date().toISOString() },
+    { onConflict: "id" },
+  );
+  if (error) {
+    const detail = [
+      error.message || "(no message)",
+      error.code ? `code=${error.code}` : "",
+      error.hint ? `hint=${error.hint}` : "",
+    ]
+      .filter(Boolean)
+      .join(" ");
+    throw new Error(
+      `Supabase content save failed: ${detail}. ` +
+        "Run supabase/content.sql in the Supabase SQL Editor " +
+        "(creates public.site_content and grants service_role) and try again.",
+    );
+  }
+}
+
+// ---------- media storage (v9) ----------
+// Bucket: "media" (public read, service_role write — see content.sql).
+
+export async function uploadMediaFile(
+  name: string,
+  buffer: Buffer | Uint8Array,
+  contentType: string,
+): Promise<string> {
+  const client = requireClient();
+  const { error } = await client.storage
+    .from("media")
+    .upload(name, buffer, { contentType, upsert: false });
+  if (error) {
+    throw new Error(
+      `Supabase media upload failed: ${error.message || "(no message)"}. ` +
+        "Run supabase/content.sql in the Supabase SQL Editor " +
+        "(creates the public 'media' storage bucket) and try again.",
+    );
+  }
+  const { data } = client.storage.from("media").getPublicUrl(name);
+  return data.publicUrl;
+}

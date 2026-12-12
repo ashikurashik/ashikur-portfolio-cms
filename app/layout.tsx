@@ -1,11 +1,11 @@
 import type { Metadata } from "next";
 import "./globals.css";
-import { getDb } from "@/lib/store";
+import { getCurrentDb } from "@/lib/contentServer";
 import { themeStyleVars } from "@/lib/theme";
 import { getCurrentTheme } from "@/lib/themeServer";
 
 export async function generateMetadata(): Promise<Metadata> {
-  const db = getDb();
+  const db = await getCurrentDb();
   return {
     title: db.settings.seoTitle,
     description: db.settings.seoDescription,

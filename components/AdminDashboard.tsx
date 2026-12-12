@@ -88,7 +88,7 @@ export default function AdminDashboard() {
   }
 
   return (
-    <div className="flex min-h-screen">
+    <div className="flex min-h-screen w-full max-w-full overflow-x-hidden">
       <aside className="w-56 shrink-0 border-r border-white/10 p-4 space-y-1 hidden md:block">
         <h1 className="font-bold text-white text-lg px-2 pb-3">Portfolio CMS</h1>
         {TABS.map((t) => (
@@ -100,7 +100,7 @@ export default function AdminDashboard() {
         <button onClick={logout} className="block w-full text-left px-3 py-2 text-sm text-red-400">Log out</button>
       </aside>
 
-      <div className="flex-1 p-4 sm:p-8">
+      <div className="flex-1 min-w-0 max-w-full p-4 sm:p-8">
         <div className="md:hidden flex flex-wrap gap-2 mb-4">{TABS.map((t) => <button key={t} onClick={() => setTab(t)} className={`px-3 py-1.5 rounded-full text-xs ${tab === t ? "bg-accent text-darkBg font-bold" : "glass"}`}>{t}</button>)}</div>
         <h2 className="text-2xl font-bold text-white mb-1">{tab}</h2>
         {notice && <p className="text-accent text-sm mb-4">{notice}</p>}
@@ -134,8 +134,8 @@ export default function AdminDashboard() {
             )}
             <div className="space-y-3">
               {items.sort((a, b) => Number(a.sortOrder ?? 0) - Number(b.sortOrder ?? 0)).map((it) => (
-                <div key={String(it.id)} className="glass rounded-2xl p-4 flex flex-wrap items-center gap-3">
-                  <div className="flex-1 min-w-[200px]"><p className="font-bold text-white">{String(it.title || it.name || it.label || it.platform || it.id)}</p><p className="text-xs text-gray-400 truncate">{String(it.description || it.review || it.jobTitle || it.degree || it.url || it.email || "")}</p></div>
+                <div key={String(it.id)} className="glass rounded-2xl p-4 flex flex-wrap items-center gap-3 w-full max-w-full">
+                  <div className="flex-1 min-w-0 basis-56"><p className="font-bold text-white truncate">{String(it.title || it.name || it.jobTitle || it.degree || it.label || it.platform || it.id)}</p><p className="text-xs text-gray-400 truncate">{String(it.company || it.institution || it.organization || it.description || it.review || it.url || it.email || "")}</p></div>
                   <span className="text-xs text-gray-400">{it.visible === false || it.published === false ? "Hidden" : "Visible"}</span>
                   <button onClick={() => move(String(it.id), -1)} className="px-2 py-1 rounded glass text-xs">↑</button>
                   <button onClick={() => move(String(it.id), 1)} className="px-2 py-1 rounded glass text-xs">↓</button>

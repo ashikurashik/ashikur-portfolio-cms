@@ -2,6 +2,7 @@
 @tailwind components;
 @tailwind utilities;
 html { scroll-behavior: smooth; }
+html, body { max-width: 100%; overflow-x: hidden; }
 
 /* v7 theme: variables are set on <body> by app/layout.tsx from the
    admin Theme tab. Fallbacks = Midnight Blue (the v1-v6 look). */

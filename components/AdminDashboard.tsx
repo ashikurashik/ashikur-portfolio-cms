@@ -20,14 +20,24 @@ function fieldInput(key: string, value: unknown, onChange: (v: unknown) => void)
 
 export default function AdminDashboard() {
   const [db, setDb] = useState<DbData | null>(null);
+  const [messages, setMessages] = useState<AnyObj[]>([]);
   const [tab, setTab] = useState<string>("Overview");
   const [editing, setEditing] = useState<AnyObj | null>(null);
   const [notice, setNotice] = useState("");
   const router = useRouter();
 
   const load = useCallback(async () => {
-    const res = await fetch("/api/content");
-    if (res.ok) setDb(await res.json());
+    // Content from /api/content (no messages/logs there since v6 —
+    // privacy), inbox from the authenticated /api/admin/messages.
+    const [contentRes, messagesRes] = await Promise.all([
+      fetch("/api/content"),
+      fetch("/api/admin/messages"),
+    ]);
+    if (contentRes.ok) setDb(await contentRes.json());
+    if (messagesRes.ok) {
+      const data = await messagesRes.json().catch(() => ({}));
+      setMessages((data.messages as AnyObj[]) || []);
+    }
   }, []);
   useEffect(() => { load(); }, [load]);
 
@@ -43,7 +53,7 @@ export default function AdminDashboard() {
 
   if (!db) return <p className="p-8">Loading dashboard…</p>;
   const supabaseOn = Boolean(process.env.NEXT_PUBLIC_SUPABASE_URL);
-  const unread = ((db.messages as AnyObj[]) || []).filter((m) => !m.read).length;
+  const unread = messages.filter((m) => !m.read).length;
 
   const collection = COLLECTION_TABS[tab];
   const singleton = SINGLETON_TABS[tab];
@@ -77,7 +87,7 @@ export default function AdminDashboard() {
 
         {tab === "Overview" && (
           <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
-            {[["Services", (db.services as AnyObj[]).length], ["Skills", (db.skills as AnyObj[]).length], ["Projects", (db.projects as AnyObj[]).length], ["Testimonials", (db.testimonials as AnyObj[]).length], ["Messages", (db.messages as AnyObj[]).length], ["Unread messages", unread], ["Media files", (db.media as AnyObj[]).length], ["Certifications", (db.certifications as AnyObj[]).length]].map(([label, n]) => (
+            {[["Services", (db.services as AnyObj[]).length], ["Skills", (db.skills as AnyObj[]).length], ["Projects", (db.projects as AnyObj[]).length], ["Testimonials", (db.testimonials as AnyObj[]).length], ["Messages", messages.length], ["Unread messages", unread], ["Media files", ((db.media as AnyObj[]) || []).length], ["Certifications", (db.certifications as AnyObj[]).length]].map(([label, n]) => (
               <div key={String(label)} className="glass rounded-2xl p-6"><p className="text-3xl font-extrabold text-white">{String(n)}</p><p className="text-sm text-gray-400">{label}</p></div>
             ))}
             <div className="glass rounded-2xl p-6 sm:col-span-2"><p className="font-bold text-white mb-2">Supabase status</p><p className="text-sm text-gray-400">{supabaseOn ? "Connected (env vars set)." : "Not connected — app is using the local JSON store. See README to connect Supabase."}</p></div>
@@ -121,7 +131,7 @@ export default function AdminDashboard() {
 
         {tab === "Messages" && (
           <div className="space-y-3">
-            {((db.messages as AnyObj[]) || []).map((m) => (
+            {messages.map((m) => (
               <div key={String(m.id)} className="glass rounded-2xl p-5">
                 <p className="font-bold text-white">{String(m.name)} — {String(m.email)} {!m.read && <span className="text-accent text-xs">• UNREAD</span>}</p>
                 <p className="text-sm text-gray-400">{String(m.subject || "")} {String(m.phone || "")}</p>
@@ -133,7 +143,7 @@ export default function AdminDashboard() {
                 </div>
               </div>
             ))}
-            {((db.messages as AnyObj[]) || []).length === 0 && <p className="text-gray-400">No contact messages yet. Messages from the public contact form will appear here.</p>}
+            {messages.length === 0 && <p className="text-gray-400">No contact messages yet. Messages from the public contact form will appear here.</p>}
           </div>
         )}
 

@@ -56,6 +56,36 @@ the app keeps the local behaviour exactly as in v3.
 Note: an admin created in local mode does NOT carry over to Supabase mode —
 create it again via `/admin/setup` after connecting.
 
+## Contact messages + email notification (v6)
+
+When Supabase is configured (same env vars as above), contact-form
+messages are saved to `public.contact_messages` via the service_role
+client, so they survive Vercel serverless instances, and Admin →
+Messages reads them from the authenticated `/api/admin/messages`
+endpoint. Mark read/unread and delete update the Supabase row too.
+Without Supabase, messages keep using the local store. Either way,
+`/api/content` no longer exposes messages or activity logs publicly.
+
+One-time Supabase SQL (SQL Editor), after `supabase/schema.sql`:
+
+```sql
+GRANT ALL ON TABLE public.contact_messages TO service_role;
+```
+
+Email notification is optional and fail-safe — if sending fails, the
+message is still saved. Set ONE provider (in Vercel env vars, never
+committed):
+
+- `CONTACT_NOTIFY_EMAIL` — recipient (default `ashik.rpir1@gmail.com`)
+- Resend: `RESEND_API_KEY`, `RESEND_FROM` (default `onboarding@resend.dev`)
+- Or SMTP: `SMTP_HOST` (default `smtp.gmail.com`), `SMTP_PORT`
+  (default `465`), `SMTP_USER`, `SMTP_PASS` — for Gmail this must be an
+  **app password** (Google Account → Security → App passwords), never
+  your real Gmail password.
+
+The email subject is `New portfolio message: {subject or name}`, with
+Reply-To set to the sender, so you can reply directly from your inbox.
+
 ## Deploy to Vercel (free tier, needs your login)
 
 1. Push this folder to GitHub (do not commit `.env.local` or `data/db.json`).
@@ -73,4 +103,4 @@ create it again via `/admin/setup` after connecting.
 
 - Old site said "15% client satisfaction" — treated as a data error; seed uses **98%**. Confirm the real figure in Admin → About.
 - Certifications are intentionally empty until Ashikur adds real ones in Admin.
-- The contact form does not send email/Telegram by itself; messages are stored and shown in the admin inbox.
+- Contact form email notification is optional (v6): set Resend or SMTP env vars above to get new messages by email; without them, messages are stored and shown in the admin inbox only.

@@ -68,8 +68,15 @@ export function logActivity(db: Db, action: string, detail: string) {
 }
 
 export function publicDb(db: Db) {
-  const { admin, sessions, ...rest } = db as Db & { admin?: unknown; sessions?: unknown };
-  void admin; void sessions;
+  // Privacy (v6): never expose contact messages or activity logs publicly
+  // via /api/content, in addition to admin credentials/sessions.
+  const { admin, sessions, messages, logs, ...rest } = db as Db & {
+    admin?: unknown;
+    sessions?: unknown;
+    messages?: unknown;
+    logs?: unknown;
+  };
+  void admin; void sessions; void messages; void logs;
   return rest;
 }
 

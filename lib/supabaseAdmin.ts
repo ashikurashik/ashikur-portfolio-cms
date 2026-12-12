@@ -163,3 +163,76 @@ export async function deleteSession(token: string): Promise<void> {
   const { error } = await client.from("admin_sessions").delete().eq("token", token);
   throwIfError(error, "session deletion");
 }
+
+// ---------- contact messages (v6) ----------
+// Table: public.contact_messages (see supabase/schema.sql)
+//   id uuid, name text, email text, phone text, subject text,
+//   message text, is_read boolean, created_at timestamptz
+// Requires: GRANT ALL ON TABLE public.contact_messages TO service_role;
+
+export interface ContactMessageRow {
+  id: string;
+  name: string;
+  email: string;
+  phone: string | null;
+  subject: string | null;
+  message: string;
+  is_read: boolean;
+  created_at: string;
+}
+
+export interface NewContactMessage {
+  name: string;
+  email: string;
+  phone?: string;
+  subject?: string;
+  message: string;
+}
+
+export async function createContactMessage(
+  msg: NewContactMessage,
+): Promise<ContactMessageRow> {
+  const client = requireClient();
+  const { data, error } = await client
+    .from("contact_messages")
+    .insert({
+      name: msg.name,
+      email: msg.email,
+      phone: msg.phone || null,
+      subject: msg.subject || null,
+      message: msg.message,
+    })
+    .select("id, name, email, phone, subject, message, is_read, created_at")
+    .single();
+  throwIfError(error, "contact message creation");
+  return data as ContactMessageRow;
+}
+
+export async function listContactMessages(): Promise<ContactMessageRow[]> {
+  const client = requireClient();
+  const { data, error } = await client
+    .from("contact_messages")
+    .select("id, name, email, phone, subject, message, is_read, created_at")
+    .order("created_at", { ascending: false })
+    .limit(500);
+  throwIfError(error, "contact message list");
+  return (data as ContactMessageRow[] | null) ?? [];
+}
+
+export async function updateContactMessageRead(
+  id: string,
+  read: boolean,
+): Promise<void> {
+  const client = requireClient();
+  const { error } = await client
+    .from("contact_messages")
+    .update({ is_read: read })
+    .eq("id", id);
+  throwIfError(error, "contact message update");
+}
+
+export async function deleteContactMessage(id: string): Promise<void> {
+  const client = requireClient();
+  const { error } = await client.from("contact_messages").delete().eq("id", id);
+  throwIfError(error, "contact message deletion");
+}

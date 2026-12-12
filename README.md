@@ -104,3 +104,6 @@ Reply-To set to the sender, so you can reply directly from your inbox.
 - Old site said "15% client satisfaction" — treated as a data error; seed uses **98%**. Confirm the real figure in Admin → About.
 - Certifications are intentionally empty until Ashikur adds real ones in Admin.
 - Contact form email notification is optional (v6): set Resend or SMTP env vars above to get new messages by email; without them, messages are stored and shown in the admin inbox only.
+
+
+Email notification enabled.

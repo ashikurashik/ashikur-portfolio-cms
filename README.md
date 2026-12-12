@@ -108,3 +108,4 @@ Reply-To set to the sender, so you can reply directly from your inbox.
 
 Email notification enabled.
 Email notification configured.
+Email notification rotated.

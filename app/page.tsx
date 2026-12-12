@@ -3,6 +3,10 @@ import Typing from "@/components/Typing";
 import ContactForm from "@/components/ContactForm";
 import ProjectFilter from "@/components/ProjectFilter";
 
+// v8: homepage must reflect admin theme/content changes immediately.
+export const dynamic = "force-dynamic";
+export const revalidate = 0;
+
 export default function Home() {
   const db = getDb();
   const p = db.profile;

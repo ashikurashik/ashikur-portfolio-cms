@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { revalidatePath } from "next/cache";
 import { getDb, saveDb, logActivity } from "@/lib/store";
 import { isAuthenticated } from "@/lib/auth";
 import { sanitizeTheme } from "@/lib/theme";
@@ -30,5 +31,8 @@ export async function POST(req: Request) {
   db.theme = theme;
   logActivity(db, "theme", `Theme saved: ${theme.preset} (${theme.template}/${theme.mode})`);
   saveDb(db);
+  // v8: drop any cached homepage/layout so the new theme shows at once.
+  revalidatePath("/", "layout");
+  revalidatePath("/");
   return NextResponse.json({ ok: true, theme });
 }

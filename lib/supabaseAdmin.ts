@@ -51,6 +51,12 @@ export function getSupabaseAdmin(): SupabaseClient | null {
   if (!adminClient) {
     adminClient = createClient(getSupabaseAdminUrl(), getServiceRoleKey(), {
       auth: { autoRefreshToken: false, persistSession: false },
+      // v8: never let Next's Data Cache serve stale Supabase reads
+      // (theme saved in admin but homepage kept old colors in v7 test).
+      global: {
+        fetch: (input: RequestInfo | URL, init?: RequestInit) =>
+          fetch(input, { ...init, cache: "no-store" }),
+      },
     });
   }
   return adminClient;

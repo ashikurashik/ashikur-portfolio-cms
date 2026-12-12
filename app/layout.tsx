@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import "./globals.css";
 import { getDb } from "@/lib/store";
+import { themeStyleVars } from "@/lib/theme";
+import { getCurrentTheme } from "@/lib/themeServer";
 
 export async function generateMetadata(): Promise<Metadata> {
   const db = getDb();
@@ -12,10 +14,26 @@ export async function generateMetadata(): Promise<Metadata> {
   };
 }
 
-export default function RootLayout({ children }: { children: React.ReactNode }) {
+export const dynamic = "force-dynamic";
+
+export default async function RootLayout({ children }: { children: React.ReactNode }) {
+  // v7: apply the admin-chosen theme as CSS variables on <body>.
+  const theme = await getCurrentTheme();
+  const fontHref = `https://fonts.googleapis.com/css2?family=${encodeURIComponent(theme.font)}:wght@400;500;600;700&display=swap`;
   return (
     <html lang="en" className="scroll-smooth">
-      <body>{children}</body>
+      <head>
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
+        <link href={fontHref} rel="stylesheet" />
+      </head>
+      <body
+        data-mode={theme.mode}
+        data-template={theme.template}
+        style={themeStyleVars(theme) as React.CSSProperties}
+      >
+        {children}
+      </body>
     </html>
   );
 }

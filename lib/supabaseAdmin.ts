@@ -15,6 +15,7 @@
 //   public.admin_accounts (id uuid, email text unique, password_hash text, created_at timestamptz)
 //   public.admin_sessions (token text primary key, email text, expires_at bigint, created_at timestamptz)
 import { createClient, type SupabaseClient } from "@supabase/supabase-js";
+import { sanitizeTheme, type ThemeSettings } from "./theme";
 
 export interface AdminAccount {
   id: string;
@@ -235,4 +236,49 @@ export async function deleteContactMessage(id: string): Promise<void> {
   const client = requireClient();
   const { error } = await client.from("contact_messages").delete().eq("id", id);
   throwIfError(error, "contact message deletion");
+}
+
+// ---------- site theme (v7) ----------
+// Table: public.site_theme (see supabase/theme.sql)
+//   id int primary key check (id = 1), theme jsonb, updated_at timestamptz
+// Requires: GRANT ALL ON TABLE public.site_theme TO service_role;
+
+export async function getSiteTheme(): Promise<ThemeSettings | null> {
+  if (!isSupabaseAdminConfigured()) return null;
+  try {
+    const client = requireClient();
+    const { data, error } = await client
+      .from("site_theme")
+      .select("theme")
+      .eq("id", 1)
+      .maybeSingle();
+    if (error) return null; // table missing / no grant yet: public site falls back
+    if (!data?.theme) return null;
+    return sanitizeTheme(data.theme);
+  } catch {
+    return null;
+  }
+}
+
+export async function saveSiteTheme(theme: ThemeSettings): Promise<void> {
+  const client = requireClient();
+  const clean = sanitizeTheme(theme);
+  const { error } = await client.from("site_theme").upsert(
+    { id: 1, theme: clean, updated_at: new Date().toISOString() },
+    { onConflict: "id" },
+  );
+  if (error) {
+    const detail = [
+      error.message || "(no message)",
+      error.code ? `code=${error.code}` : "",
+      error.hint ? `hint=${error.hint}` : "",
+    ]
+      .filter(Boolean)
+      .join(" ");
+    throw new Error(
+      `Supabase theme save failed: ${detail}. ` +
+        "Run supabase/theme.sql in the Supabase SQL Editor " +
+        "(creates public.site_theme and grants service_role) and try again.",
+    );
+  }
 }

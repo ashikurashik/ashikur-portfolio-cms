@@ -1,11 +1,12 @@
 "use client";
 import { useCallback, useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
+import ThemePanel from "@/components/ThemePanel";
 
 type AnyObj = Record<string, unknown>;
 type DbData = AnyObj;
 
-const TABS = ["Overview", "Profile", "Hero", "About", "Services", "Skills", "Experience", "Education", "Projects", "Certifications", "Testimonials", "Messages", "Social", "Navigation", "Settings", "Media", "Logs", "Backup"] as const;
+const TABS = ["Overview", "Profile", "Hero", "About", "Services", "Skills", "Experience", "Education", "Projects", "Certifications", "Testimonials", "Messages", "Social", "Navigation", "Settings", "Theme", "Media", "Logs", "Backup"] as const;
 const COLLECTION_TABS: Record<string, string> = { Services: "services", Skills: "skills", Experience: "experiences", Education: "education", Projects: "projects", Certifications: "certifications", Testimonials: "testimonials", Social: "socialLinks", Navigation: "navItems", Media: "media" };
 const SINGLETON_TABS: Record<string, string> = { Profile: "profile", Hero: "hero", About: "about", Settings: "settings" };
 
@@ -146,6 +147,8 @@ export default function AdminDashboard() {
             {messages.length === 0 && <p className="text-gray-400">No contact messages yet. Messages from the public contact form will appear here.</p>}
           </div>
         )}
+
+        {tab === "Theme" && <ThemePanel />}
 
         {tab === "Media" && <MediaPanel media={(db.media as AnyObj[]) || []} reload={load} notify={setNotice} />}
 

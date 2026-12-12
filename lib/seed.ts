@@ -1,4 +1,5 @@
 import type { Db } from "./store";
+import { DEFAULT_THEME } from "./theme";
 
 export const seedDb: Db = {
   profile: {
@@ -115,6 +116,7 @@ export const seedDb: Db = {
   },
   media: [],
   logs: [],
+  theme: { ...DEFAULT_THEME },
   admin: null,
   sessions: [],
 };

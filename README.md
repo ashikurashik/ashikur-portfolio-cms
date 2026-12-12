@@ -86,6 +86,48 @@ committed):
 The email subject is `New portfolio message: {subject or name}`, with
 Reply-To set to the sender, so you can reply directly from your inbox.
 
+## Theme / design customization (v7)
+
+Admin → **Theme** changes the whole public site design without code:
+
+- **8 presets** — Midnight Blue (default, the original look), Emerald
+  Night, Royal Purple, Sunset Warm, Ocean Teal, Rose Pink, Golden
+  Dark, Clean Light (light mode).
+- **Template style** — Modern Glass (blurred cards), Classic Solid
+  (solid cards + shadow), Minimal Flat (transparent, thin borders).
+- **Dark / Light mode**, **custom colors** (primary, secondary,
+  accent, background, card/surface, text, muted — color picker + hex),
+  **font** (Inter, Poppins, Roboto, Montserrat, Hind Siliguri,
+  Playfair Display, loaded from Google Fonts), and **card corner
+  radius** (0–32px), with a live preview before saving.
+
+How it works: the saved theme becomes CSS variables on `<body>`
+(`lib/theme.ts` → `app/layout.tsx`), and Tailwind colors
+(`primary`/`secondary`/`accent`/`darkBg`) read those variables, so
+every section recolors at once. Values are validated server-side
+(hex colors, font/template/mode whitelists, radius clamp) in
+`sanitizeTheme`.
+
+Persistence: when Supabase is configured, the theme is stored in
+`public.site_theme` (one JSON row) via the service_role client, so it
+survives Vercel serverless instances. One-time SQL (SQL Editor):
+
+```sql
+-- or simply run the whole file: supabase/theme.sql
+create table if not exists public.site_theme (
+  id int primary key check (id = 1),
+  theme jsonb not null,
+  updated_at timestamptz not null default now()
+);
+alter table public.site_theme enable row level security;
+GRANT ALL ON TABLE public.site_theme TO service_role;
+NOTIFY pgrst, 'reload schema';
+```
+
+Without that table/grant, saving from Admin → Theme returns a clear
+error (nothing is silently lost). Without Supabase at all, the theme
+falls back to the local store (`db.theme` in `data/db.json`).
+
 ## Deploy to Vercel (free tier, needs your login)
 
 1. Push this folder to GitHub (do not commit `.env.local` or `data/db.json`).
@@ -104,9 +146,3 @@ Reply-To set to the sender, so you can reply directly from your inbox.
 - Old site said "15% client satisfaction" — treated as a data error; seed uses **98%**. Confirm the real figure in Admin → About.
 - Certifications are intentionally empty until Ashikur adds real ones in Admin.
 - Contact form email notification is optional (v6): set Resend or SMTP env vars above to get new messages by email; without them, messages are stored and shown in the admin inbox only.
-
-
-Email notification enabled.
-Email notification configured.
-Email notification rotated.
-Email notification key updated.

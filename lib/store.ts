@@ -1,6 +1,9 @@
 import fs from "fs";
 import path from "path";
 import { seedDb } from "./seed";
+import { sanitizeTheme, type ThemeSettings } from "./theme";
+
+export type { ThemeSettings };
 
 export interface BaseItem { id: string; sortOrder: number; visible?: boolean }
 export interface Service extends BaseItem { title: string; icon: string; description: string }
@@ -26,6 +29,7 @@ export interface Db {
   messages: ContactMessage[]; socialLinks: SocialLink[]; navItems: NavItem[];
   settings: { siteName: string; seoTitle: string; seoDescription: string; ogImage: string; primaryColor: string; secondaryColor: string; accentColor: string; footerText: string; mapEmbed: string };
   media: MediaItem[]; logs: LogItem[];
+  theme: ThemeSettings;
   admin: { email: string; passwordHash: string; createdAt: string } | null;
   sessions: { token: string; expiresAt: number }[];
 }
@@ -44,6 +48,9 @@ export function getDb(): Db {
     if (fs.existsSync(dbPath)) {
       const raw = JSON.parse(fs.readFileSync(dbPath, "utf-8"));
       memoryDb = { ...structuredClone(seedDb), ...raw } as Db;
+      // v7: old db.json files have no theme — seed merge fills it,
+      // and sanitize guards against a hand-edited/invalid value.
+      memoryDb.theme = sanitizeTheme(memoryDb.theme);
       return memoryDb;
     }
   } catch { /* fall through to seed */ }

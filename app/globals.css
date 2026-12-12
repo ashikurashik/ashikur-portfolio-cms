@@ -2,6 +2,70 @@
 @tailwind components;
 @tailwind utilities;
 html { scroll-behavior: smooth; }
-body { background: #050816; color: #e2e8f0; font-family: Inter, system-ui, sans-serif; }
-.glass { background: rgba(255,255,255,0.04); backdrop-filter: blur(12px); border: 1px solid rgba(255,255,255,0.1); }
-.text-gradient { background: linear-gradient(135deg,#3A86FF 0%,#00E5FF 50%,#8338EC 100%); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+
+/* v7 theme: variables are set on <body> by app/layout.tsx from the
+   admin Theme tab. Fallbacks = Midnight Blue (the v1-v6 look). */
+body {
+  background: var(--bg, #050816);
+  color: var(--text, #e2e8f0);
+  font-family: var(--font, Inter, system-ui, sans-serif);
+}
+
+.glass {
+  background: color-mix(in srgb, var(--surface, #0b1026) 72%, transparent);
+  backdrop-filter: blur(12px);
+  border: 1px solid color-mix(in srgb, var(--text, #e2e8f0) 12%, transparent);
+}
+.glass.rounded-3xl, .glass.rounded-2xl { border-radius: var(--radius, 24px); }
+
+.text-gradient {
+  background: linear-gradient(135deg, var(--primary, #3a86ff) 0%, var(--accent, #00e5ff) 50%, var(--secondary, #8338ec) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Template: Classic Solid — solid cards, stronger border + shadow, no blur. */
+body[data-template="classic"] .glass {
+  background: var(--surface, #0b1026);
+  backdrop-filter: none;
+  border-color: color-mix(in srgb, var(--text, #e2e8f0) 22%, transparent);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+}
+
+/* Template: Minimal Flat — transparent cards, thin border, no blur/shadow. */
+body[data-template="minimal"] .glass {
+  background: transparent;
+  backdrop-filter: none;
+  border-color: color-mix(in srgb, var(--text, #e2e8f0) 18%, transparent);
+  box-shadow: none;
+}
+
+/* Form fields follow the theme in both modes (ContactForm + admin). */
+body input:not([type="color"]):not([type="range"]):not([type="checkbox"]),
+body textarea,
+body select {
+  background-color: color-mix(in srgb, var(--surface, #0b1026) 80%, transparent);
+  color: var(--text, #e2e8f0);
+  border-color: color-mix(in srgb, var(--text, #e2e8f0) 18%, transparent);
+}
+body input::placeholder, body textarea::placeholder { color: var(--muted, #94a3b8); opacity: 0.75; }
+
+/* Light mode: components were written with dark-mode Tailwind classes
+   (text-white, text-gray-*, bg-white/10, border-white/10...), so map
+   them onto the theme text/muted colors. */
+body[data-mode="light"] .text-white { color: var(--text); }
+body[data-mode="light"] .text-gray-200,
+body[data-mode="light"] .text-gray-300 { color: color-mix(in srgb, var(--text) 82%, var(--muted)); }
+body[data-mode="light"] .text-gray-400,
+body[data-mode="light"] .text-gray-500 { color: var(--muted); }
+body[data-mode="light"] .bg-white\/5,
+body[data-mode="light"] .bg-white\/10 { background-color: color-mix(in srgb, var(--text) 8%, transparent); }
+body[data-mode="light"] .border-white\/10,
+body[data-mode="light"] .border-white\/15 { border-color: color-mix(in srgb, var(--text) 14%, transparent); }
+body[data-mode="light"] .glass { box-shadow: 0 6px 24px rgba(15, 23, 42, 0.08); }
+body[data-mode="light"][data-template="classic"] .glass { box-shadow: 0 10px 30px rgba(15, 23, 42, 0.14); }
+body[data-mode="light"][data-template="minimal"] .glass { box-shadow: none; }
+/* Keep white text on colored gradient/accent buttons in light mode. */
+body[data-mode="light"] [class*="bg-gradient-to"] { color: #ffffff; }
+body[data-mode="light"] .text-darkBg { color: #ffffff; }

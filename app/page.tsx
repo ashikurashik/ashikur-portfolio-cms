@@ -54,12 +54,12 @@ export default async function Home() {
                 {socials.map((s) => <a key={s.id} href={s.url} target="_blank" rel="noreferrer" className="hover:text-accent">{s.platform}</a>)}
               </div>
             </div>
-            <div className="lg:col-span-5 flex items-center justify-center px-2 sm:px-6 lg:px-0">
+            <div className="lg:col-span-5 flex w-full items-center justify-center">
               {p.photo && (
-                <div className="relative w-full max-w-[400px] mx-auto">
-                  <div aria-hidden className="absolute -inset-4 rounded-[2rem] bg-gradient-to-br from-primary/30 via-secondary/20 to-accent/30 blur-2xl" />
+                <div className="relative mx-auto w-full max-w-[420px]">
+                  <div aria-hidden className="absolute inset-0 rounded-3xl bg-gradient-to-br from-primary/30 via-secondary/20 to-accent/30 blur-2xl" />
                   <div className="relative aspect-[4/5] w-full overflow-hidden rounded-3xl glass p-2 shadow-2xl">
-                    <img src={p.photo} alt={p.name} className="w-full h-full object-cover object-top rounded-[1.25rem]" />
+                    <img src={p.photo} alt={p.name} className="block h-full w-full rounded-[1.25rem] object-cover object-[center_top]" />
                   </div>
                 </div>
               )}

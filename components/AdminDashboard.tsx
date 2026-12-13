@@ -38,6 +38,50 @@ function fieldInput(key: string, value: unknown, onChange: (v: unknown) => void)
   return <input value={String(value ?? "")} onChange={(e) => onChange(e.target.value)} className="w-full px-3 py-2 rounded-lg bg-white/5 border border-white/15 text-white" />;
 }
 
+const IMAGE_FIELD = /(photo|image|avatar|logo|thumbnail|cover)/i;
+
+/** Image field (v3): URL input + preview + direct Upload photo button.
+ *  Uploads via /api/admin/upload (same as Media tab) and puts the
+ *  returned URL into the form field, so users never have to hunt
+ *  for the Media tab or copy URLs by hand. */
+function ImageField({ fieldKey, value, onChange, onUploaded }: { fieldKey: string; value: string; onChange: (v: unknown) => void; onUploaded?: (url: string) => void }) {
+  const [status, setStatus] = useState("");
+  const [busy, setBusy] = useState(false);
+  async function upload(e: React.ChangeEvent<HTMLInputElement>) {
+    const f = e.target.files?.[0];
+    e.target.value = "";
+    if (!f) return;
+    setBusy(true); setStatus("Uploading…");
+    try {
+      const fd = new FormData(); fd.append("file", f);
+      const res = await fetch("/api/admin/upload", { method: "POST", body: fd });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok || !data.url) { setStatus(data.error || "Upload failed. Try a JPG/PNG under 5 MB."); return; }
+      onChange(data.url);
+      if (onUploaded) { onUploaded(data.url); setStatus("Photo uploaded and saved ✓"); }
+      else setStatus("Photo uploaded ✓ Now click Save below.");
+    } catch { setStatus("Upload failed. Check your connection and try again."); }
+    finally { setBusy(false); }
+  }
+  return (
+    <div className="space-y-2">
+      <div className="flex flex-wrap items-start gap-3">
+        {value ? <img src={value} alt={`${fieldKey} preview`} className="h-24 w-24 shrink-0 rounded-xl object-cover border border-white/15" /> : <div className="flex h-24 w-24 shrink-0 items-center justify-center rounded-xl border border-dashed border-white/20 text-xs text-gray-500">No photo</div>}
+        <div className="min-w-0 flex-1 space-y-2">
+          <input value={value} onChange={(e) => onChange(e.target.value)} placeholder="Image URL (or upload →)" className="w-full px-3 py-2 rounded-lg bg-white/5 border border-white/15 text-white" />
+          <label className={`inline-block px-4 py-2 rounded-xl bg-gradient-to-r from-primary to-accent text-white font-bold text-sm ${busy ? "opacity-60" : "cursor-pointer"}`}>
+            {busy ? "Uploading…" : "📷 Upload photo"}
+            <input type="file" className="hidden" accept="image/*" disabled={busy} onChange={upload} />
+          </label>
+          {value && <button type="button" onClick={() => { onChange(""); setStatus("Photo removed from form. Click Save to apply."); }} className="ml-2 px-3 py-2 rounded-xl bg-red-500/20 text-red-300 text-sm">Remove</button>}
+        </div>
+      </div>
+      <p className="text-xs text-gray-500">Upload a photo or paste an image URL.{onUploaded ? " Uploaded photos save automatically." : " After upload, click Save."}</p>
+      {status && <p className="text-xs text-accent">{status}</p>}
+    </div>
+  );
+}
+
 export default function AdminDashboard() {
   const [db, setDb] = useState<DbData | null>(null);
   const [messages, setMessages] = useState<AnyObj[]>([]);
@@ -169,7 +213,7 @@ export default function AdminDashboard() {
 
         {tab === "Theme" && <ThemePanel />}
 
-        {tab === "Media" && <MediaPanel media={(db.media as AnyObj[]) || []} reload={load} notify={setNotice} />}
+        {tab === "Media" && <MediaPanel media={(db.media as AnyObj[]) || []} reload={load} notify={setNotice} onSetProfilePhoto={(url) => post("/api/admin/save", { section: "profile", data: { ...(db.profile as AnyObj), photo: url } })} />}
 
         {tab === "Logs" && (
           <div className="space-y-2">{((db.logs as AnyObj[]) || []).slice(0, 50).map((l) => <p key={String(l.id)} className="text-sm glass rounded-lg px-4 py-2"><span className="text-accent">{String(l.action)}</span> — {String(l.detail)} <span className="text-gray-500">{String(l.createdAt || "")}</span></p>)}
@@ -193,21 +237,31 @@ function SingletonForm({ data, onSave }: { data: AnyObj; onSave: (d: AnyObj) => 
   useEffect(() => setForm(data), [data]);
   return (
     <div className="glass rounded-2xl p-5 space-y-3 max-w-3xl">
-      <ItemFields item={form} setItem={setForm} />
+      {/* Auto-save on image upload: saves the whole current form
+          (including any other edits) so the photo is live at once. */}
+      <ItemFields item={form} setItem={setForm} onImageUploaded={(key, url) => { const next = { ...form, [key]: url }; setForm(next); onSave(next); }} />
       <button onClick={() => onSave(form)} className="px-5 py-2.5 rounded-xl bg-accent text-darkBg font-bold text-sm">Save changes</button>
       <p className="text-xs text-gray-500">Saved changes appear on the public site immediately. Live preview: open the public site in another tab and refresh after saving.</p>
     </div>
   );
 }
 
-function ItemFields({ item, setItem }: { item: AnyObj; setItem: (v: AnyObj) => void }) {
+function ItemFields({ item, setItem, onImageUploaded }: { item: AnyObj; setItem: (v: AnyObj) => void; onImageUploaded?: (key: string, url: string) => void }) {
   return <>{Object.entries(item).filter(([k]) => k !== "id" && k !== "sortOrder" && k !== "stats").map(([k, v]) => (
-    <label key={k} className="block"><span className="text-xs text-gray-400 uppercase">{k}</span>{fieldInput(k, v, (nv) => setItem({ ...item, [k]: nv }))}</label>
+    <div key={k}><span className="text-xs text-gray-400 uppercase">{k}</span>
+      {IMAGE_FIELD.test(k) && (typeof v === "string" || v == null)
+        ? <ImageField fieldKey={k} value={String(v ?? "")} onChange={(nv) => setItem({ ...item, [k]: nv })} onUploaded={onImageUploaded ? (url) => onImageUploaded(k, url) : undefined} />
+        : <label className="block">{fieldInput(k, v, (nv) => setItem({ ...item, [k]: nv }))}</label>}
+    </div>
   ))}</>;
 }
 
-function MediaPanel({ media, reload, notify }: { media: AnyObj[]; reload: () => void; notify: (s: string) => void }) {
+function MediaPanel({ media, reload, notify, onSetProfilePhoto }: { media: AnyObj[]; reload: () => void; notify: (s: string) => void; onSetProfilePhoto: (url: string) => void }) {
   const [q, setQ] = useState("");
+  async function copyUrl(url: string) {
+    try { await navigator.clipboard.writeText(url); notify(`URL copied: ${url}`); }
+    catch { notify(`Copy this URL: ${url}`); }
+  }
   async function upload(e: React.ChangeEvent<HTMLInputElement>) {
     const f = e.target.files?.[0]; if (!f) return;
     const fd = new FormData(); fd.append("file", f);
@@ -220,6 +274,7 @@ function MediaPanel({ media, reload, notify }: { media: AnyObj[]; reload: () => 
   return (
     <div>
       <label className="inline-block px-5 py-3 rounded-xl bg-gradient-to-r from-primary to-accent text-white font-bold text-sm cursor-pointer">Upload image / PDF (max 5 MB)<input type="file" className="hidden" accept="image/*,application/pdf" onChange={upload} /></label>
+      <p className="text-sm text-gray-400 mt-3">Tip: profile photo change korte chaile <b>Profile tab → photo → 📷 Upload photo</b> use koro. Ekhane upload kore <b>Set as profile photo</b> button diyeo bosano jabe, ba <b>Copy URL</b> kore jekono image field-e paste kora jabe.</p>
       <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search media…" className="block mt-4 w-full max-w-md px-4 py-2 rounded-xl bg-white/5 border border-white/15 text-white" />
       <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 mt-4">
         {list.map((m) => (
@@ -227,7 +282,11 @@ function MediaPanel({ media, reload, notify }: { media: AnyObj[]; reload: () => 
             {String(m.type).startsWith("image") && <img src={String(m.url)} alt={String(m.name)} className="h-32 w-full object-cover rounded-xl mb-2" />}
             <p className="text-sm text-white break-all">{String(m.name)}</p>
             <p className="text-xs text-gray-400 break-all">{String(m.url)} • {Math.round(Number(m.size || 0) / 1024)} KB</p>
-            <button onClick={async () => { if (!confirm("Delete this media file?")) return; await fetch("/api/admin/items", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ action: "delete", collection: "media", id: m.id }) }); reload(); }} className="mt-2 px-3 py-1 rounded bg-red-500/20 text-red-300 text-xs">Delete</button>
+            <div className="mt-2 flex flex-wrap gap-2">
+              <button onClick={() => copyUrl(String(m.url))} className="px-3 py-1 rounded glass text-xs">Copy URL</button>
+              {String(m.type).startsWith("image") && <button onClick={() => onSetProfilePhoto(String(m.url))} className="px-3 py-1 rounded bg-accent text-darkBg font-bold text-xs">Set as profile photo</button>}
+              <button onClick={async () => { if (!confirm("Delete this media file?")) return; await fetch("/api/admin/items", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ action: "delete", collection: "media", id: m.id }) }); reload(); }} className="px-3 py-1 rounded bg-red-500/20 text-red-300 text-xs">Delete</button>
+            </div>
           </div>
         ))}
       </div>

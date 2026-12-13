@@ -58,8 +58,8 @@ export default async function Home() {
               {p.photo && (
                 <div className="relative mx-auto w-full max-w-[420px]">
                   <div aria-hidden className="absolute inset-0 rounded-3xl bg-gradient-to-br from-primary/30 via-secondary/20 to-accent/30 blur-2xl" />
-                  <div className="relative aspect-[4/5] w-full overflow-hidden rounded-3xl glass p-2 shadow-2xl">
-                    <img src={p.photo} alt={p.name} className="block h-full w-full rounded-[1.25rem] object-cover object-[center_top]" />
+                  <div className="relative aspect-[3/4] w-full overflow-hidden rounded-3xl bg-white p-3 shadow-2xl">
+                    <img src={p.photo} alt={p.name} className="block h-full w-full rounded-[1.25rem] bg-white object-contain object-center" />
                   </div>
                 </div>
               )}

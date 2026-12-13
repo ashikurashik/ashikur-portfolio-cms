@@ -68,7 +68,6 @@ export default async function Home() {
         </section>
 
         <section id="about" className="py-24 px-4"><div className="max-w-7xl mx-auto">
-          <h2 className="text-xs font-mono text-accent uppercase text-center">[ 01. ABOUT ]</h2>
           <h3 className="text-3xl sm:text-5xl font-extrabold text-white text-center mt-2">About Me</h3>
           <div className="glass rounded-3xl p-8 mt-10"><p className="text-lg text-gray-300 leading-relaxed">{db.about.text}</p>
             {p.objective && <p className="text-gray-400 mt-4"><strong className="text-white">Career objective:</strong> {p.objective}</p>}
@@ -81,7 +80,6 @@ export default async function Home() {
         </div></section>
 
         <section id="services" className="py-24 px-4"><div className="max-w-7xl mx-auto">
-          <h2 className="text-xs font-mono text-accent uppercase text-center">[ 02. SOLUTIONS ]</h2>
           <h3 className="text-3xl sm:text-5xl font-extrabold text-white text-center mt-2">Professional Services</h3>
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6 mt-10">
             {services.map((s) => <div key={s.id} className="glass rounded-3xl p-8"><h4 className="text-xl font-bold text-white mb-3">{s.title}</h4><p className="text-sm text-gray-400 leading-relaxed">{s.description}</p></div>)}
@@ -90,7 +88,6 @@ export default async function Home() {
         </div></section>
 
         <section id="skills" className="py-24 px-4"><div className="max-w-7xl mx-auto">
-          <h2 className="text-xs font-mono text-accent uppercase text-center">[ 03. SKILLS ]</h2>
           <h3 className="text-3xl sm:text-5xl font-extrabold text-white text-center mt-2">Technical Expertise</h3>
           <div className="grid md:grid-cols-2 gap-6 mt-10">
             {skills.map((s) => <div key={s.id} className="glass rounded-2xl p-5"><div className="flex justify-between text-sm text-white font-semibold"><span>{s.name}</span><span>{s.percentage}%</span></div><div className="h-2 bg-white/10 rounded-full mt-3"><div className="h-2 rounded-full bg-gradient-to-r from-primary to-accent" style={{ width: `${s.percentage}%` }} /></div><p className="text-xs text-gray-500 mt-2">{s.category}</p></div>)}
@@ -98,7 +95,6 @@ export default async function Home() {
         </div></section>
 
         <section id="experience" className="py-24 px-4"><div className="max-w-5xl mx-auto">
-          <h2 className="text-xs font-mono text-accent uppercase text-center">[ 04. CAREER ]</h2>
           <h3 className="text-3xl sm:text-5xl font-extrabold text-white text-center mt-2">Education &amp; Experience Timeline</h3>
           <div className="space-y-6 mt-10">
             {exps.map((e) => <div key={e.id} className="glass rounded-2xl p-6"><h4 className="text-lg font-bold text-white">{e.jobTitle} {e.isCurrent && <span className="text-xs text-accent">• Current</span>}</h4><p className="text-sm text-primary">{e.company}</p><p className="text-sm text-gray-400 mt-2">{e.description}</p></div>)}
@@ -107,13 +103,11 @@ export default async function Home() {
         </div></section>
 
         <section id="projects" className="py-24 px-4"><div className="max-w-7xl mx-auto">
-          <h2 className="text-xs font-mono text-accent uppercase text-center">[ 05. PORTFOLIO ]</h2>
           <h3 className="text-3xl sm:text-5xl font-extrabold text-white text-center mt-2">Featured Projects</h3>
           <div className="mt-10"><ProjectFilter projects={projects} /></div>
         </div></section>
 
         <section id="certifications" className="py-24 px-4"><div className="max-w-7xl mx-auto">
-          <h2 className="text-xs font-mono text-accent uppercase text-center">[ CERTIFICATIONS ]</h2>
           <h3 className="text-3xl sm:text-5xl font-extrabold text-white text-center mt-2">Certifications</h3>
           {certs.length === 0 ? <p className="text-center text-gray-400 mt-8">No certifications added yet.</p> : (
             <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6 mt-10">{certs.map((c) => <div key={c.id} className="glass rounded-3xl p-6"><h4 className="font-bold text-white">{c.name}</h4><p className="text-sm text-gray-400">{c.organization} • {c.issueDate}</p>{c.verifyUrl && <a href={c.verifyUrl} target="_blank" rel="noreferrer" className="text-accent text-sm">Verify →</a>}</div>)}</div>)}
@@ -125,13 +119,11 @@ export default async function Home() {
         </div></section>
 
         <section id="testimonials" className="py-24 px-4"><div className="max-w-5xl mx-auto">
-          <h2 className="text-xs font-mono text-accent uppercase text-center">[ 07. REVIEWS ]</h2>
           <h3 className="text-3xl sm:text-5xl font-extrabold text-white text-center mt-2">Client &amp; Peer Feedback</h3>
           <div className="grid md:grid-cols-2 gap-6 mt-10">{tests.map((t) => <div key={t.id} className="glass rounded-3xl p-8 text-center"><p className="text-lg text-gray-300 italic">&quot;{t.review}&quot;</p><p className="text-yellow-400 mt-4">{"★".repeat(t.rating)}</p><h4 className="font-bold text-white mt-2">{t.name}</h4><p className="text-xs text-accent">{t.designation}</p></div>)}</div>
         </div></section>
 
         <section id="contact" className="py-24 px-4"><div className="max-w-7xl mx-auto">
-          <h2 className="text-xs font-mono text-accent uppercase text-center">[ 08. CONTACT ]</h2>
           <h3 className="text-3xl sm:text-5xl font-extrabold text-white text-center mt-2">Send Me A Message</h3>
           <div className="grid lg:grid-cols-12 gap-8 mt-10">
             <div className="lg:col-span-7 glass rounded-3xl p-8"><ContactForm /></div>

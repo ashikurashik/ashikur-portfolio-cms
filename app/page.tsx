@@ -25,10 +25,10 @@ export default async function Home() {
   return (
     <div className="relative min-h-screen">
       <header className="fixed top-0 left-0 right-0 z-50 glass">
-        <div className="max-w-7xl mx-auto px-4 h-20 flex items-center justify-between">
-          <a href="#home" className="flex items-center gap-3">
-            {p.photo && <img src={p.photo} alt={p.name} className="w-10 h-10 rounded-xl object-cover" />}
-            <span className="font-bold text-lg text-white">{p.name}</span>
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 h-20 flex items-center justify-between gap-4">
+          <a href="#home" className="flex items-center gap-3 min-w-0 shrink-0">
+            {p.photo && <img src={p.photo} alt={p.name} className="w-10 h-10 sm:w-11 sm:h-11 rounded-full object-cover object-top ring-2 ring-primary/40 border border-white/20 shadow-md shrink-0" />}
+            <span className="font-bold text-lg sm:text-xl leading-none text-white truncate">{p.name}</span>
           </a>
           <nav className="hidden md:flex gap-6 text-sm text-gray-300">
             {nav.map((n) => <a key={n.id} href={n.href} className="hover:text-accent">{n.label}</a>)}
@@ -54,8 +54,15 @@ export default async function Home() {
                 {socials.map((s) => <a key={s.id} href={s.url} target="_blank" rel="noreferrer" className="hover:text-accent">{s.platform}</a>)}
               </div>
             </div>
-            <div className="lg:col-span-5 flex justify-center">
-              {p.photo && <img src={p.photo} alt={p.name} className="w-72 sm:w-96 h-96 sm:h-[450px] object-cover rounded-3xl glass p-2" />}
+            <div className="lg:col-span-5 flex items-center justify-center px-2 sm:px-6 lg:px-0">
+              {p.photo && (
+                <div className="relative w-full max-w-[400px] mx-auto">
+                  <div aria-hidden className="absolute -inset-4 rounded-[2rem] bg-gradient-to-br from-primary/30 via-secondary/20 to-accent/30 blur-2xl" />
+                  <div className="relative aspect-[4/5] w-full overflow-hidden rounded-3xl glass p-2 shadow-2xl">
+                    <img src={p.photo} alt={p.name} className="w-full h-full object-cover object-top rounded-[1.25rem]" />
+                  </div>
+                </div>
+              )}
             </div>
           </div>
         </section>
